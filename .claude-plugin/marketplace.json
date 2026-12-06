@@ -1,0 +1,15 @@
+{
+  "name": "waveform",
+  "description": "Waveform plugins for Claude Code.",
+  "owner": {
+    "name": "Waveform",
+    "url": "https://getwaveform.com"
+  },
+  "plugins": [
+    {
+      "name": "waveform",
+      "source": "./claude",
+      "description": "Create, revise, download and publish Waveform landing pages and sites from Claude Code."
+    }
+  ]
+}

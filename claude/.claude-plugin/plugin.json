@@ -1,0 +1,18 @@
+{
+  "name": "waveform",
+  "version": "0.1.0",
+  "description": "Create, revise, download and publish Waveform landing pages and sites from Claude Code. Connects to your Waveform workspace with OAuth.",
+  "author": {
+    "name": "Waveform",
+    "url": "https://getwaveform.com"
+  },
+  "homepage": "https://getwaveform.com/docs/agent-clients",
+  "keywords": [
+    "landing-page",
+    "website",
+    "design",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://getwaveform.com/privacy",
+  "license": "MIT"
+}

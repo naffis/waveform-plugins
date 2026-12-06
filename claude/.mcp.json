@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "waveform": {
+      "type": "http",
+      "url": "https://getwaveform.com/mcp"
+    }
+  }
+}
