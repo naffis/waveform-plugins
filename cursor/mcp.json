@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "waveform": {
+      "url": "https://getwaveform.com/mcp",
+      "auth": {
+        "CLIENT_ID": "waveform-cursor"
+      }
+    }
+  }
+}

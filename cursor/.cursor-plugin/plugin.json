@@ -1,0 +1,20 @@
+{
+  "name": "waveform",
+  "displayName": "Waveform",
+  "version": "0.1.0",
+  "description": "Create, revise, download and publish Waveform landing pages and sites from Cursor. Connects to your Waveform workspace with OAuth.",
+  "author": {
+    "name": "Waveform",
+    "url": "https://getwaveform.com"
+  },
+  "homepage": "https://getwaveform.com/docs/agent-clients#cursor",
+  "keywords": [
+    "landing-page",
+    "website",
+    "design",
+    "mcp"
+  ],
+  "repository": "https://github.com/naffis/waveform-plugins",
+  "license": "MIT",
+  "logo": ".cursor-plugin/icon.svg"
+}
