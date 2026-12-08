@@ -23,7 +23,8 @@ Or try it for one session from a clone of this repository: `claude --plugin-dir 
 
 In Claude Code, run `/mcp`, choose `plugin:waveform:waveform` and **Authenticate** (or run
 `claude mcp login plugin:waveform:waveform` in a terminal). Your browser opens Waveform's
-consent page: pick the workspace and review the access requested. Signing in never starts paid work.
+consent page, which connects the workspace active in your Waveform studio session (switch
+workspace in the studio first). Review the access requested and approve it. Signing in never starts paid work.
 Claude Code keeps the tokens in its own credential store.
 
 Then ask, for example: "Use Waveform to make a landing page for my bike repair shop in
