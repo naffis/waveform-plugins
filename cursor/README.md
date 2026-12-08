@@ -23,7 +23,8 @@ Or copy `mcp.json` from this folder into `~/.cursor/mcp.json` (every project) or
 ## Sign in
 
 In Cursor Settings → MCP, click **Connect** next to `waveform`. Your browser opens Waveform's
-consent page: pick the workspace and review the access requested. Signing in never starts
+consent page, which connects the workspace active in your Waveform studio session (switch
+workspace in the studio first). Review the access requested and approve it. Signing in never starts
 paid work. Cursor keeps the tokens in its own credential store.
 
 The `auth.CLIENT_ID` value `waveform-cursor` tells Waveform this is Cursor. It is not a
