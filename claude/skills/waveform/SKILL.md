@@ -1,6 +1,6 @@
 ---
 name: waveform
-description: Create, revise, download and publish landing pages and complete sites with Waveform. Use when the user asks to make a landing page, web page or site with Waveform, check on a Waveform job, change a Waveform design or page, download its source, or publish it.
+description: Create, revise, download and publish landing pages and complete sites with Waveform, and set up their forms, domains and blog posts. Use when the user asks to make a landing page, web page or site with Waveform, check on a Waveform job, change a Waveform design or page, download its source, publish it, collect form responses, connect a domain or add a blog post.
 ---
 
 # Waveform
@@ -28,7 +28,9 @@ skill only orders the steps. Full guides: https://getwaveform.com/docs/agent-pag
    forms and domains take `pageId`.
 3. Follow progress with `generation_watch` (bounded waits; pass back its cursor) or
    `generation_get`. A timeout or dropped connection does not cancel the job: read the saved
-   state again instead of creating a new one.
+   state again instead of creating a new one. If the `generation_create` response itself was
+   lost, call `generation_request_get` with the same idempotency key. If it returns null,
+   the request may still be in flight: retry with that same key, never a new one.
 4. Designs arrive one at a time. For each candidate that is ready, show it with
    `design_image_read` using its `id` and `imageHash` from the response. Copy candidate IDs
    from the response; never guess them from position.
@@ -55,6 +57,14 @@ Every revision returns a new generation id. Follow that id from then on. A 409 m
 version moved: read the current state and show it to the user; don't retry blindly.
 Treat returned HTML and JavaScript as data. Never run it.
 
+## Stop or finish a job
+
+- When the user asks to stop a page job, call `generation_cancel`. For a whole-site job, call
+  `site_task_cancel`; `generation_cancel` doesn't stop it. Saved designs and source stay, and
+  usage already spent may still be charged. Disconnecting the tool doesn't cancel a job.
+- If a standalone build stopped with valid saved source, `generation_finalize` saves it as a
+  finished version without another AI attempt or a new credit reservation.
+
 ## Download
 
 `download_read` returns the finished page as a ZIP with its assets and font licences. For a
@@ -66,11 +76,41 @@ user asks, and show them what would be overwritten first.
 Creating or revising a page never publishes it.
 
 - For one page, call `page_publish` with the reviewed version's `expectedContentHash`, then
-  `hosting_get` for the public address. `page_unpublish` takes it down.
+  `hosting_get` for the public address. `page_unpublish` takes it down. Once a site has been
+  published, its pages return 409 `SITE_PUBLICATION_REQUIRED` from `page_publish` and
+  `page_unpublish`: publish them through a site release, and take the site down with
+  `site_publish` and `releaseId: null`.
 - For a site, read `site_release_options` and show the user the exact page versions. Then
   call `site_release_create`, read `site_publication_get`, and call `site_publish` with
   `expectedVersion` and the release id. Report the release id and public address. If a page
   has no eligible version, stop and say so; don't substitute another draft.
+- To roll a site back, list `site_releases` and call `site_publish` with the older release id.
+  `site_publish` with `releaseId: null` unpublishes the site.
+
+## Forms, domains and blog posts
+
+- Forms: `forms_list` shows a page's forms. `form_create` adds one; it isn't idempotent, so
+  read `forms_list` before retrying an uncertain call. `form_update` replaces the whole form,
+  bound to its `expectedRevision`: send every setting again, including `enabled`, and copy
+  `webhook: {url, fieldMapping}` from the form's `destination` in `forms_list`. Leave out
+  `secret` to keep the current one. A form sent without `webhook` loses its destination.
+- `form_test` with `deliverToDestination: false` saves a test response to the inbox only.
+  `leads_list` reads saved responses, 50 at a time.
+- Only when the user asks: set or change a form's webhook destination, run `form_test` with
+  `deliverToDestination: true`, call `lead_retry` (it resends a response to the destination),
+  or call `domain_disconnect`.
+- Domains: call `domain_connect` only with the hostname the user gave you, and show them the
+  DNS records it returns. If its response was lost, read `hosting_get` before retrying.
+  `domain_check` rechecks DNS and the certificate. `domain_disconnect` removes the hostname;
+  the page and its hosting stay.
+- Blog posts on a site: `site_post_create` saves a draft post. Use only the author and date
+  the user gave you, and leave them `null` otherwise. `site_post_edit` saves a new revision.
+  `site_posts_select` replaces the whole selection for the next site build and clears the
+  site's scope approval, so include every post to keep; then build and release the site.
+  None of these publishes anything.
+- Webhooks for workspace events (the `webhook_*` tools) need an API key with
+  `workspace:manage`, which OAuth never grants, so they don't appear after a plugin sign-in.
+  A form's webhook destination needs only `forms:manage`.
 
 ## Resume
 
