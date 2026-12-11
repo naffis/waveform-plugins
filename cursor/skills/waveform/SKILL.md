@@ -92,9 +92,10 @@ Creating or revising a page never publishes it.
 - Forms: `forms_list` shows a page's forms. `form_create` adds one; it isn't idempotent, so
   read `forms_list` before retrying an uncertain call. `form_update` is bound to the form's
   `expectedRevision` and takes only the settings to change; the rest keep their saved values.
-  `webhook: null` removes the destination; to change it, send `webhook: {url, fieldMapping}`
-  and leave out `secret` to keep the current one. New `fields` need `webhook` sent again when
-  the saved field mapping names a field that's gone.
+  `webhook: null` removes the destination. To move it, send `webhook: {url}`: a webhook sent
+  without `fieldMapping` or `secret` keeps the saved mapping and signing secret, also when the
+  URL changes. New `fields` need `webhook` sent again when the saved field mapping names a field
+  that's gone.
 - `form_test` with `deliverToDestination: false` saves a test response to the inbox only.
   `leads_list` reads saved responses, 50 at a time.
 - Only when the user asks: set or change a form's webhook destination, run `form_test` with
