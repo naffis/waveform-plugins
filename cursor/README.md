@@ -33,6 +33,12 @@ secret.
 Then ask, for example: "Use Waveform to make a landing page for my bike repair shop in
 Leeds. Show me the designs. Don't publish yet."
 
+## Docs
+
+- Connect a client and sign in: https://getwaveform.com/docs/agent-clients
+- First page in a few calls: https://getwaveform.com/docs/agent-quickstart
+- Every MCP tool and its input: https://getwaveform.com/mcp-reference
+
 ## Notes
 
 - Generation uses your workspace's credits. Publishing happens only when you ask for it.
